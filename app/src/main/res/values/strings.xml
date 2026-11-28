@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Sfondo Video</string>
+    <string name="wallpaper_description">Video scelto dalla tua galleria</string>
 </resources>
