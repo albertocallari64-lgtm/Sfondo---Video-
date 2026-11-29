@@ -4,7 +4,7 @@ import android.service.wallpaper.WallpaperService
 import android.media.MediaPlayer
 import android.net.Uri
 import android.view.SurfaceHolder
-
+import android.util.Log
 class VideoWallpaperService : WallpaperService() {
     override fun onCreateEngine(): Engine = VideoEngine()
 
@@ -54,7 +54,9 @@ class VideoWallpaperService : WallpaperService() {
                 media.setOnPreparedListener { mp ->
                     if (visible) mp.start()
                 }
-                media.setOnErrorListener { _, _, _ ->
+                media.setOnErrorListener { _, what, extra ->
+                    Log.e("VideoWallpaper",
+                          "Errore MediaPlayer: what=$what, extra=$extra")
                     stopVideo()
                     true
                 }
