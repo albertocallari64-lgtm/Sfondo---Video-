@@ -49,8 +49,8 @@ class VideoWallpaperService : WallpaperService() {
                 media.setSurface(holder.surface)
                 media.isLooping = true
                 media.setVolume(0f, 0f)
-                media.setVideoScalingMode(MediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING)
                 media.setDataSource(this@VideoWallpaperService, Uri.parse(rawUri))
+                media.setVideoScalingMode(MediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING)
                 media.setOnPreparedListener { mp ->
                     if (visible) mp.start()
                 }
